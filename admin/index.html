@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FASS Email Assistant — The Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Newsreader:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1c1a17;
+    --paper: #f6f2e9;
+    --paper-2: #efe9db;
+    --rule: #d9d0bd;
+    --accent: #9b4722;      /* oxblood/rust — like a fountain-pen ink */
+    --accent-soft: #c97b53;
+    --flag: #8a6d1f;        /* mustard for the "needs review" idea */
+    --ok: #3f6b4c;
+    --shadow: rgba(28,26,23,0.10);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* Masthead */
+  header.mast {
+    border-bottom: 2px solid var(--ink);
+    padding: 40px 0 18px;
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h1.title {
+    font-family: "Fraunces", serif;
+    font-weight: 500;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.0;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    font-style: italic;
+    color: #5a5346;
+    margin: 10px 0 0;
+    max-width: 52ch;
+  }
+
+  /* Gate (password) */
+  .gate {
+    margin: 64px auto 0;
+    max-width: 420px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 28px;
+  }
+  .gate h2 {
+    font-family: "Fraunces", serif; font-weight: 500;
+    margin: 0 0 6px; font-size: 22px;
+  }
+  .gate p { margin: 0 0 18px; font-size: 15px; color: #5a5346; }
+
+  label {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #6b6356; margin: 0 0 7px;
+  }
+  input[type="password"], input[type="text"], textarea {
+    width: 100%;
+    font-family: "Newsreader", serif;
+    font-size: 16px;
+    color: var(--ink);
+    background: #fffdf8;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 11px 12px;
+    resize: vertical;
+  }
+  textarea { line-height: 1.5; min-height: 92px; }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(155,71,34,0.12);
+  }
+
+  button {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px; letter-spacing: 0.08em;
+    cursor: pointer; border: none; border-radius: 2px;
+    padding: 11px 18px; transition: transform .04s ease, background .15s ease;
+  }
+  button:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: #fdf6ef; }
+  .btn-primary:hover { background: #80391b; }
+  .btn-ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .btn-ghost:hover { background: rgba(155,71,34,0.06); }
+  .btn-quiet { background: var(--paper-2); color: #6b6356; border: 1px solid var(--rule); }
+  .btn-quiet:hover { background: #e6dEC8; }
+
+  /* Sections */
+  .section-head {
+    display: flex; align-items: baseline; gap: 14px;
+    margin: 52px 0 18px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px; color: var(--accent);
+  }
+  .section-head h2 {
+    font-family: "Fraunces", serif; font-weight: 500;
+    font-size: 24px; margin: 0;
+  }
+  .section-head .count {
+    margin-left: auto; font-family: "IBM Plex Mono", monospace;
+    font-size: 12px; color: #8a8170;
+  }
+
+  /* FAQ cards */
+  .faq {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent-soft);
+    border-radius: 2px;
+    padding: 18px 18px 14px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .faq .q-field { margin-bottom: 12px; }
+  .faq .remove {
+    position: absolute; top: 12px; right: 12px;
+    background: none; border: none; color: #b06a4d;
+    font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    letter-spacing: 0.1em; padding: 2px 4px;
+  }
+  .faq .remove:hover { color: var(--accent); text-decoration: underline; }
+
+  .voice textarea { min-height: 140px; }
+  .hint { font-size: 14px; color: #6b6356; font-style: italic; margin: 0 0 14px; }
+
+  /* Sticky save bar */
+  .savebar {
+    position: sticky; bottom: 0;
+    background: rgba(246,242,233,0.94);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--rule);
+    margin: 40px -24px 0; padding: 16px 24px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .savebar .status {
+    font-family: "IBM Plex Mono", monospace; font-size: 12px;
+  }
+  .status.ok { color: var(--ok); }
+  .status.err { color: var(--accent); }
+  .spacer { flex: 1; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <p class="eyebrow">FASS · The Desk</p>
+      <h1 class="title">The Desk</h1>
+      <p class="subtitle">Where your team keeps the answers and the voice. Whatever you write here is what the assistant draws from when it drafts a reply inside Gmail.</p>
+    </header>
+
+    <!-- PASSWORD GATE -->
+    <section id="gate" class="gate">
+      <h2>Sign in</h2>
+      <p>Enter the team password to edit FAQs and voice.</p>
+      <label for="pw">Team password</label>
+      <input type="password" id="pw" placeholder="••••••••" />
+      <div style="height:14px"></div>
+      <button class="btn-primary" id="signin">Open the desk</button>
+      <p id="gate-err" class="status err" style="margin-top:14px"></p>
+    </section>
+
+    <!-- MAIN APP (hidden until signed in) -->
+    <main id="app" class="hidden">
+      <!-- Voice -->
+      <div class="section-head voice">
+        <span class="section-num">01</span>
+        <h2>The voice</h2>
+      </div>
+      <p class="hint">Paste one or two of your best real replies. The assistant matches this tone so drafts sound like your team, not a bot. Leave blank to skip.</p>
+      <textarea id="voice" placeholder="Hi Sarah — so glad you reached out about the spring session..."></textarea>
+
+      <!-- FAQs -->
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>The answers</h2>
+        <span class="count" id="count">0 entries</span>
+      </div>
+      <p class="hint">Each entry is a question your team gets often and the real answer. The assistant uses these as its foundation, then adapts to each email.</p>
+      <div id="faqs"></div>
+      <button class="btn-ghost" id="add">+ Add an answer</button>
+    </main>
+  </div>
+
+  <!-- Save bar -->
+  <div id="savebar" class="savebar hidden">
+    <button class="btn-primary" id="save">Save changes</button>
+    <button class="btn-quiet" id="reload">Discard & reload</button>
+    <div class="spacer"></div>
+    <span id="status" class="status"></span>
+  </div>
+
+<script>
+  // The admin page talks to /api/faqs on the same Vercel deployment.
+  const API = "/api/faqs";
+  let password = "";
+
+  const $ = (id) => document.getElementById(id);
+
+  // ---- Sign in ----
+  $("signin").addEventListener("click", signIn);
+  $("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") signIn(); });
+
+  async function signIn() {
+    password = $("pw").value;
+    $("gate-err").textContent = "";
+    try {
+      const r = await fetch(API, { headers: { "x-admin-password": password } });
+      if (r.status === 401) { $("gate-err").textContent = "That password didn't work."; return; }
+      if (!r.ok) throw new Error("Could not load.");
+      const data = await r.json();
+      renderApp(data);
+    } catch (e) {
+      $("gate-err").textContent = "Something went wrong loading the desk.";
+    }
+  }
+
+  function renderApp(data) {
+    $("gate").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("savebar").classList.remove("hidden");
+    $("voice").value = data.voiceSample || "";
+    renderFaqs(data.faqs || []);
+  }
+
+  // ---- FAQ list rendering ----
+  function renderFaqs(faqs) {
+    const box = $("faqs");
+    box.innerHTML = "";
+    faqs.forEach((f) => box.appendChild(faqCard(f.question, f.answer)));
+    updateCount();
+  }
+
+  function faqCard(q = "", a = "") {
+    const div = document.createElement("div");
+    div.className = "faq";
+    div.innerHTML = `
+      <button class="remove" title="Remove">REMOVE</button>
+      <div class="q-field">
+        <label>Question</label>
+        <input type="text" class="q" placeholder="What are your spring session dates?" />
+      </div>
+      <div>
+        <label>Answer</label>
+        <textarea class="a" placeholder="Spring runs April 6 to June 12, Tuesdays and Thursdays..."></textarea>
+      </div>`;
+    div.querySelector(".q").value = q;
+    div.querySelector(".a").value = a;
+    div.querySelector(".remove").addEventListener("click", () => {
+      div.remove(); updateCount();
+    });
+    return div;
+  }
+
+  $("add").addEventListener("click", () => {
+    $("faqs").appendChild(faqCard());
+    updateCount();
+  });
+
+  function updateCount() {
+    const n = document.querySelectorAll("#faqs .faq").length;
+    $("count").textContent = n + (n === 1 ? " entry" : " entries");
+  }
+
+  // ---- Save ----
+  $("save").addEventListener("click", async () => {
+    const faqs = [...document.querySelectorAll("#faqs .faq")].map((c) => ({
+      question: c.querySelector(".q").value,
+      answer: c.querySelector(".a").value,
+    }));
+    const voiceSample = $("voice").value;
+    setStatus("Saving…", "");
+    try {
+      const r = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-password": password },
+        body: JSON.stringify({ faqs, voiceSample }),
+      });
+      if (!r.ok) throw new Error();
+      setStatus("Saved ✓ — the assistant will use this on the next draft.", "ok");
+    } catch {
+      setStatus("Couldn't save. Try again.", "err");
+    }
+  });
+
+  $("reload").addEventListener("click", signIn);
+
+  function setStatus(msg, cls) {
+    const s = $("status");
+    s.textContent = msg;
+    s.className = "status" + (cls ? " " + cls : "");
+  }
+</script>
+</body>
+</html>

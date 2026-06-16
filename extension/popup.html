@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  body {
+    width: 300px; margin: 0; padding: 18px;
+    font-family: Arial, sans-serif; color: #1c1a17; background: #f6f2e9;
+  }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  p { font-size: 12px; color: #5a5346; margin: 0 0 14px; }
+  label {
+    display: block; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #6b6356; margin-bottom: 5px;
+  }
+  input {
+    width: 100%; box-sizing: border-box; padding: 9px 10px;
+    border: 1px solid #d9d0bd; border-radius: 3px; font-size: 13px;
+    background: #fffdf8;
+  }
+  button {
+    margin-top: 12px; width: 100%; padding: 9px;
+    background: #9b4722; color: #fdf6ef; border: none;
+    border-radius: 3px; font-size: 13px; cursor: pointer;
+  }
+  button:hover { background: #80391b; }
+  .status { font-size: 12px; margin-top: 10px; min-height: 16px; }
+  .ok { color: #3f6b4c; }
+</style>
+</head>
+<body>
+  <h1>FASS Email Assistant</h1>
+  <p>Paste your deployed backend address (the Vercel URL). This is where drafts are generated.</p>
+  <label for="url">Backend URL</label>
+  <input id="url" type="text" placeholder="https://your-project.vercel.app" />
+  <button id="save">Save</button>
+  <div class="status" id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

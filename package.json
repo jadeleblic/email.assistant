@@ -1,0 +1,10 @@
+{
+  "name": "email-assistant-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend + admin UI for the Inbox Draftsmith Gmail extension.",
+  "type": "module",
+  "dependencies": {
+    "@vercel/kv": "^3.0.0"
+  }
+}

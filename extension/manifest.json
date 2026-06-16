@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "FASS Email Assistant",
+  "version": "1.0.0",
+  "description": "Drafts personalized, human-sounding email replies inside Gmail using your business's FAQ library and voice.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://mail.google.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "FASS Email Assistant settings",
+    "default_popup": "popup.html"
+  },
+  "icons": {}
+}
